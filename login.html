@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход | Корочки.есть</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #121214; color: #e1e1e6; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 20px; box-sizing: border-box; }
+        .login-card { background: #202024; padding: 30px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.2); width: 100%; max-width: 350px; box-sizing: border-box; }
+        h2 { text-align: center; margin-bottom: 8px; color: #00b37e; font-weight: bold; margin-top: 0; }
+        .subtitle { text-align: center; color: #8d8d99; font-size: 14px; margin-bottom: 24px; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-size: 14px; color: #c4c4cc; }
+        input { width: 100%; padding: 14px; background: #121214; border: 1px solid #29292e; border-radius: 6px; color: #fff; font-size: 16px; box-sizing: border-box; }
+        input:focus { border-color: #00b37e; outline: none; }
+        input.is-invalid { border-color: #f75a68; background-color: #291e20; }
+        .error-message { color: #f75a68; font-size: 13px; margin-top: 6px; display: none; }
+        .btn { width: 100%; padding: 16px; background: #00875f; color: white; border: none; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; }
+        .btn:hover { background: #00b37e; }
+        .links { text-align: center; margin-top: 20px; font-size: 14px; }
+        .links a { color: #00b37e; text-decoration: none; font-weight: bold; }
+        .alert-success { background: #1c352d; border: 1px solid #00875f; color: #04d361; padding: 12px; border-radius: 6px; font-size: 14px; text-align: center; margin-bottom: 16px; display: none; }
+    </style>
+</head>
+<body>
+
+<div class="login-card">
+    <h2>🎓 Корочки.есть</h2>
+    <div class="subtitle">Вход в личный кабинет</div>
+    <div class="alert-success" id="regAlert">Регистрация успешна! Войдите в аккаунт.</div>
+
+    <form action="login.php" method="POST">
+        <div class="form-group">
+            <label for="login">Логин</label>
+            <input type="text" id="login" name="login" required>
+            <div class="error-message" id="authError">Неверный логин или пароль!</div>
+        </div>
+        <div class="form-group">
+            <label for="password">Пароль</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+        <button type="submit" class="btn">Войти</button>
+    </form>
+    
+    <div class="links">Нет аккаунта? <a href="register.html">Создать аккаунт</a></div>
+</div>
+
+<script>
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('status') === 'registered') document.getElementById('regAlert').style.display = 'block';
+    if (urlParams.get('error') === 'auth_failed') {
+        document.getElementById('login').classList.add('is-invalid');
+        document.getElementById('password').classList.add('is-invalid');
+        document.getElementById('authError').style.display = 'block';
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Главная | Корочки.есть</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #121214; color: #e1e1e6; margin: 0; padding: 0; }
+        .navbar { background: #202024; padding: 10px 15px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+        .brand-wrapper { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .navbar-logo { width: 35px; height: 35px; object-fit: contain; border-radius: 4px; }
+        .navbar-brand { font-size: 18px; font-weight: bold; color: #00b37e; }
+        .nav-btns a { color: #fff; text-decoration: none; padding: 8px 14px; border-radius: 6px; font-weight: bold; font-size: 13px; margin-left: 5px; display: inline-block; }
+        .btn-login { background: transparent; border: 1px solid #29292e; }
+        .btn-login:hover { background: #29292e; }
+        .btn-reg { background: #00875f; }
+        .btn-reg:hover { background: #00b37e; }
+        .container { max-width: 390px; margin: 15px auto; padding: 0 15px; box-sizing: border-box; }
+        .card { background: #202024; padding: 10px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.2); margin-bottom: 15px; text-align: center; }
+        
+        /* Слайдер 390x844 */
+        .slider-wrapper { position: relative; width: 100%; height: 220px; overflow: hidden; border-radius: 8px; margin-bottom: 5px; }
+        .slides { display: flex; width: 400%; height: 100%; transition: transform 0.5s ease-in-out; }
+        .slide { width: 25%; height: 100%; position: relative; }
+        .slide img { width: 100%; height: 100%; object-fit: cover; }
+        .slide-caption { position: absolute; bottom: 0; left: 0; right: 0; background: rgba(18, 18, 20, 0.85); padding: 10px; text-align: center; font-size: 13px; font-weight: bold; color: #00b37e; }
+        .slider-arrow { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.6); color: #fff; border: none; padding: 8px 12px; cursor: pointer; font-weight: bold; font-size: 16px; border-radius: 5px; z-index: 10; }
+        .arrow-prev { left: 5px; }
+        .arrow-next { right: 5px; }
+
+        /* Блок преимуществ */
+        .benefits-img { width: 100%; max-width: 320px; height: auto; margin-top: 10px; border-radius: 6px; mix-blend-mode: screen; filter: brightness(0.9) contrast(1.1); }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <a class="brand-wrapper" href="#">
+        <!-- Путь к логотипу из папки images -->
+        <img src="images/image04.jpg" alt="Логотип" class="navbar-logo">
+        <span class="navbar-brand">Корочки.есть</span>
+    </a>
+    <div class="nav-btns">
+        <a href="login.html" class="btn-login">Вход</a>
+        <a href="register.html" class="btn-reg">Регистрация</a>
+    </div>
+</nav>
+
+<div class="container">
+    <!-- КАРТОЧКА 1: Слайдер -->
+    <div class="card">
+        <div class="slider-wrapper">
+            <div class="slides" id="sliderTrack">
+                <!-- Пути к фото аудиторий из папки images -->
+                <div class="slide">
+                    <img src="images/image06.jpg" alt="Аудитория 1">
+                    <div class="slide-caption">Основы алгоритмизации и программирования</div>
+                </div>
+                <div class="slide">
+                    <img src="images/image07.jpg" alt="Аудитория 2">
+                    <div class="slide-caption">Основы веб-дизайна</div>
+                </div>
+                <div class="slide">
+                    <img src="images/image12.webp" alt="Аудитория 3">
+                    <div class="slide-caption">Основы проектирования баз данных</div>
+                </div>
+                <div class="slide">
+                    <img src="images/image13.webp" alt="Аудитория 4">
+                    <div class="slide-caption">Современные компьютерные классы</div>
+                </div>
+            </div>
+            <button class="slider-arrow arrow-prev" onclick="moveSlide(-1)">&#10094;</button>
+            <button class="slider-arrow arrow-next" onclick="moveSlide(1)">&#10095;</button>
+        </div>
+    </div>
+
+    <!-- КАРТОЧКА 2: Описание и промо-баннер -->
+    <div class="card" style="padding: 20px;">
+        <h2 style="color: #fff; margin-top: 0; font-size: 20px;">Образовательный портал</h2>
+        <p style="color: #8d8d99; font-size: 14px; line-height: 1.5; margin-bottom: 15px;">Подайте заявку на обучение по ИТ-направлениям. Пройдите курсы в наших оборудованных классах и получите диплом установленного образца.</p>
+        
+        <!-- Путь к преимуществам из папки images -->
+        <img src="images/image17.jpeg" alt="Преимущества" class="benefits-img">
+        
+        <a href="register.html" class="btn-reg" style="display: block; text-align: center; text-decoration: none; color: #fff; padding: 15px; border-radius: 6px; font-weight: bold; font-size: 16px; margin-top: 20px;">Начать обучение</a>
+    </div>
+</div>
+
+<script>
+    let currentIdx = 0;
+    const track = document.getElementById('sliderTrack');
+    function updateSlider() { track.style.transform = `translateX(-${currentIdx * 25}%)`; }
+    function moveSlide(dir) { currentIdx = (currentIdx + dir + 4) % 4; updateSlider(); }
+    setInterval(() => { moveSlide(1); }, 3000);
+</script>
+</body>
+</html>
